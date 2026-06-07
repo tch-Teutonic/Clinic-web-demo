@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellness Clinic | Modern Care</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🏥 Wellness Clinic</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#contact">Contact</a>
+        <a href="#map">Location</a>
+        <a href="/admin" class="admin-link" target="_blank">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Your Health, Our Priority</h2>
+      <p>Modern clinic with experienced doctors and compassionate care.</p>
+      <button class="btn" onclick="document.getElementById('appointment').scrollIntoView()">Book Appointment</button>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="service-grid">
+        <div class="service-card">🩺 General Practice</div>
+        <div class="service-card">💉 Vaccinations</div>
+        <div class="service-card">❤️ Cardiology</div>
+        <div class="service-card">🧪 Blood Tests</div>
+        <div class="service-card">👶 Pediatrics</div>
+        <div class="service-card">🧴 Dermatology</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors" class="doctors">
+    <div class="container">
+      <h2>Meet Our Team</h2>
+      <div class="doctor-grid">
+        <div class="doctor-card"><img src="images/doctor.jpg" alt="Dr. Smith"><h3>Dr. Emily Smith</h3><p>General Practitioner</p></div>
+        <div class="doctor-card"><img src="images/doctor2.jpg" alt="Dr. Jones"><h3>Dr. Michael Jones</h3><p>Cardiologist</p></div>
+        <div class="doctor-card"><img src="images/doctor3.jpg" alt="Dr. Lee"><h3>Dr. Sarah Lee</h3><p>Pediatrician</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointment" class="appointment">
+    <div class="container">
+      <h2>Book Appointment</h2>
+      <form id="appointmentForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="tel" id="phone" placeholder="Phone">
+        <input type="date" id="date" required>
+        <select id="service">
+          <option>General Practice</option>
+          <option>Cardiology</option>
+          <option>Pediatrics</option>
+          <option>Dermatology</option>
+        </select>
+        <button type="submit">Book Now</button>
+      </form>
+      <div id="appointmentMsg"></div>
+    </div>
+  </section>
+
+  <section id="map" class="map-section">
+    <div class="container">
+      <h2>Our Location</h2>
+      <div id="clinicMap" style="height: 400px; width: 100%; border-radius: 20px;"></div>
+      <p>123 Health Street, Prague 1 – 110 00</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Wellness Clinic | 📞 +420 777 123 456 | 📧 info@wellnessclinic.cz</p>
+    </div>
+  </footer>
+
+  <!-- Chat Widget (similar to your example but integrated) -->
+  <div id="chatWidget" class="chat-widget closed">
+    <div class="chat-header" onclick="toggleChat()">
+      <div class="avatar">🏥</div>
+      <div><strong>Clinic AI</strong><br><span class="status">Online 24/7</span></div>
+      <button class="close-chat">💬</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">
+        <div class="msg-bubble">Hello! I'm the clinic assistant. I can help with appointments, hours, and services. How can I help?</div>
+      </div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Ask me anything...">
+      <button id="sendChat">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

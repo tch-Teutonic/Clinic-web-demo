@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-container { max-width: 1200px; margin: 2rem auto; padding: 1rem; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #0f5c6e; color: white; }
+    .stats { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: white; padding: 1rem; border-radius: 12px; flex:1; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="admin-container">
+  <h1>Admin Dashboard</h1>
+  <div class="stats" id="stats"></div>
+  <h2>Appointments</h2>
+  <table id="appointmentsTable">
+    <thead><tr><th>Name</th><th>Email</th><th>Date</th><th>Service</th><th>Created</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script>
+  async function loadData() {
+    const key = prompt("Enter admin key:"); // simple protection – use environment variable on server
+    if (!key) return;
+    const res = await fetch('/api/admin?key=' + encodeURIComponent(key));
+    const data = await res.json();
+    if (data.error) return alert(data.error);
+    document.getElementById('stats').innerHTML = `
+      <div class="stat-card">📅 Total Appointments: ${data.stats.total}</div>
+      <div class="stat-card">🕒 Today: ${data.stats.today}</div>
+    `;
+    const tbody = document.querySelector('#appointmentsTable tbody');
+    tbody.innerHTML = '';
+    data.appointments.forEach(a => {
+      const row = `<tr><td>${a.name}</td><td>${a.email}</td><td>${a.date}</td><td>${a.service}</td><td>${new Date(a.created_at).toLocaleString()}</td></tr>`;
+      tbody.insertAdjacentHTML('beforeend', row);
+    });
+  }
+  loadData();
+</script>
+</body>
+</html>
