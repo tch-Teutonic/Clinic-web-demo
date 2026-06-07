@@ -1,0 +1,16 @@
+{
+  "name": "clinic-website",
+  "version": "1.0.0",
+  "description": "Clinic website with AI chat & admin dashboard",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site ready'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "express-rate-limit": "^6.10.0",
+    "body-parser": "^1.20.2"
+  }
+}
